@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+venv/
+data/flows/*
+!data/flows/.gitkeep
+data/*.db
+data/*.json
+data/*.jsonl
+data/*.html
+data/*.py
+.playwright-cli/
+.DS_Store
+*.swp
+
+# Windows 本机助手，不进 GitHub
+open-admin-venv.cmd
+push-week.cmd
+push-week.py
+新建 文本文档.txt

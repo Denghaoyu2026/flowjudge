@@ -1,0 +1,15 @@
+services:
+  test:
+    build: .
+    working_dir: /work
+    volumes:
+      - .:/work
+    command: pytest -q
+
+  app:
+    build: .
+    working_dir: /work
+    volumes:
+      - .:/work
+    entrypoint: ["flowjudge"]
+    command: ["--help"]
