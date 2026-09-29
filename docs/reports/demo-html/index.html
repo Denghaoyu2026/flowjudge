@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>FlowJudge 演示报告索引</title>
+  <style>
+    body { font-family: sans-serif; max-width: 880px; margin: 24px auto; padding: 0 16px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+    th { background: #f6f6f6; }
+    .breaking { color: #a94442; font-weight: 700; }
+    .inconclusive { color: #8a6d3b; font-weight: 700; }
+    .compatible { color: #3c763d; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>FlowJudge 演示报告</h1>
+  <p>由仓库内 <code>.venv\Scripts\flowjudge.exe</code> 生成 HTML，再用 playwright-cli 截图。本机 Windows 没有 Docker。不是课堂现场录像。</p>
+  <table>
+    <thead>
+      <tr><th>场景</th><th>FlowJudge</th><th>Naive</th><th>报告</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>S1 可选 email n=5</td><td class="inconclusive">inconclusive</td><td class="breaking">breaking</td><td><a href="s1.report.html">s1.report.html</a></td></tr>
+      <tr><td>S2 删除 email n=20</td><td class="breaking">breaking</td><td class="breaking">breaking</td><td><a href="s2.report.html">s2.report.html</a></td></tr>
+      <tr><td>S2 + 可选白名单</td><td class="compatible">compatible</td><td>—</td><td><a href="s2.whitelisted.report.html">s2.whitelisted.report.html</a></td></tr>
+      <tr><td>S3 新增 avatar</td><td class="compatible">compatible</td><td class="compatible">compatible</td><td><a href="s3.report.html">s3.report.html</a></td></tr>
+      <tr><td>S4 id 类型破坏</td><td class="breaking">breaking</td><td class="breaking">breaking</td><td><a href="s4.report.html">s4.report.html</a></td></tr>
+      <tr><td>S6 n=7 仍不足</td><td class="inconclusive">inconclusive</td><td class="breaking">breaking</td><td><a href="s6n7.report.html">s6n7.report.html</a></td></tr>
+      <tr><td>S6 n=8 达阈值</td><td class="breaking">breaking</td><td class="breaking">breaking</td><td><a href="s6n8.report.html">s6n8.report.html</a></td></tr>
+      <tr><td>S7 请求新增 coupon</td><td class="breaking">breaking</td><td class="compatible">compatible</td><td><a href="s7.report.html">s7.report.html</a></td></tr>
+      <tr><td>版本对照表</td><td colspan="2">精确率 / 召回率</td><td><a href="version-compare.html">version-compare.html</a></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
