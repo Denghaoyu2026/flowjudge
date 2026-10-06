@@ -1,0 +1,7 @@
+{"method": "GET", "url": "http://localhost/users/1", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 1, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/2", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 2, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/3", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 3, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/4", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 4, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/5", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 5, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/6", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 6, "email": "a@b.c"}}
+{"method": "GET", "url": "http://localhost/users/7", "status": 200, "request_headers": {}, "response_headers": {"Content-Type": "application/json"}, "request_json": null, "response_json": {"id": 7, "email": "a@b.c"}}
