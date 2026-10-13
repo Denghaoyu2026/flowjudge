@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run pytest in Docker
+        run: docker compose run --rm test pytest -q
+      - name: Generate contract test skeleton from snapshot
+        run: |
+          mkdir -p data
+          docker compose run --rm app ingest --input fixtures/s2_true_break_old.jsonl --out data/ci_s2.jsonl
+          docker compose run --rm app infer --input data/ci_s2.jsonl --out data/ci_s2.inferred.json
+          docker compose run --rm app snapshot --input data/ci_s2.inferred.json --name old20 --db data/ci_s2.db
+          docker compose run --rm app generate --snapshot old20 --db data/ci_s2.db --out data/test_contract_s2.py
+          docker compose run --rm test pytest data/test_contract_s2.py -q
