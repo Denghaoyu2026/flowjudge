@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>FlowJudge 版本对照</title>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+    th { background: #f6f6f6; }
+  </style>
+</head>
+<body>
+  <h1>API 版本对照（精确率 / 召回率）</h1>
+  <p>把 <code>breaking</code> 当正类。<code>inconclusive</code> 计为 not_breaking：拒绝误报，不抢召回。</p>
+  <table>
+    <thead><tr><th>场景</th><th>真值</th><th>Naive</th><th>FlowJudge</th></tr></thead>
+    <tbody>
+      <tr><td>S1 可选 email n=5</td><td>not_breaking</td><td>breaking</td><td>not_breaking</td></tr>
+      <tr><td>S2 删除 email n=20</td><td>breaking</td><td>breaking</td><td>breaking</td></tr>
+      <tr><td>S3 新增 avatar</td><td>not_breaking</td><td>not_breaking</td><td>not_breaking</td></tr>
+      <tr><td>S4 id 类型破坏</td><td>breaking</td><td>breaking</td><td>breaking</td></tr>
+      <tr><td>S6 n=7 仍不足</td><td>not_breaking</td><td>breaking</td><td>not_breaking</td></tr>
+      <tr><td>S6 n=8 达阈值</td><td>breaking</td><td>breaking</td><td>breaking</td></tr>
+      <tr><td>S7 请求新增 coupon</td><td>breaking</td><td>not_breaking</td><td>breaking</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>方法</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>精确率</th><th>召回率</th></tr></thead>
+    <tbody>
+      <tr><td>Naive</td><td>3</td><td>2</td><td>1</td><td>1</td><td>0.60</td><td>0.75</td></tr>
+      <tr><td>FlowJudge</td><td>4</td><td>0</td><td>3</td><td>0</td><td>1.00</td><td>1.00</td></tr>
+    </tbody>
+  </table>
+  <p>S1 / S6(n=7) 是 Naive 误报、FlowJudge 正确拒绝的主对照。S7 请求新增必填是 Naive 漏报（基线只看旧响应字段）。</p>
+</body>
+</html>
